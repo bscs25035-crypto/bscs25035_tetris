@@ -1,37 +1,78 @@
+
+// Roll number: bscs25035
+
 #include "picture.h"
 #include "helper.h"
-#include <iostream>
-using namespace std;
+#include "pieces.h"
+#include "board.h"
 
-Picture img; // Draw everything into this Picture and display() will show it in a window.
+Picture img;
+
+void drawBoard(int piece) {
+    int row = 0;
+
+    while (row < ROWS) {
+        int col = 0;
+
+        while (col < COLS) {
+            int red = 0;
+            int green = 80;
+            int blue = 255;
+
+            if (row < 4 && col >= 3 && col < 7 &&
+                pieces[piece][row][col - 3] == 1) {
+                red = 255;
+                green = 255;
+                blue = 0;
+            }
+
+            int py = 0;
+
+            while (py < 30) {
+                int px = 0;
+
+                while (px < 30) {
+                    int r = red;
+                    int g = green;
+                    int b = blue;
+
+                    if (px == 0 || px == 29 ||
+                        py == 0 || py == 29) {
+                        r = 0;
+                        g = 0;
+                        b = 0;
+                    }
+
+                    img.pic[row * 30 + py][col * 30 + px][0] = r;
+                    img.pic[row * 30 + py][col * 30 + px][1] = g;
+                    img.pic[row * 30 + py][col * 30 + px][2] = b;
+
+                    px++;
+                }
+
+                py++;
+            }
+
+            col++;
+        }
+
+        row++;
+    }
+}
 
 int main() {
     img.W = 300;
     img.H = 600;
 
-    cout << "Q: quit\n";
+    int piece = 2;
+
+    drawBoard(piece);
 
     while (display(img, 60)) {
-        if (is_key_pressed('Q')) {
-            close_display();   // display() returns false next time, so the loop ends
-        }
-        // Your game goes here.
+        drawBoard(piece);
     }
+
+    close_display();
 
     return 0;
 }
-
-
-/*
-Build and run on Windows (in the w64devkit terminal that comes with the raylib installer):
-g++ tetris.cpp helper.cpp -o tetris_app.exe -IC:/raylib/raylib/src -LC:/raylib/raylib/src -lraylib -lopengl32 -lgdi32 -lwinmm
-./tetris_app.exe
-
-Build and run on macOS:
-g++ -std=c++17 tetris.cpp helper.cpp -o tetris_app -I$(brew --prefix)/include -L$(brew --prefix)/lib -lraylib
-./tetris_app
-
-Build and run on Linux:
-g++ -std=c++17 -O2 tetris.cpp helper.cpp -o tetris_app -lraylib -lGL -lm -lpthread -ldl -lrt -lX11
-./tetris_app
-*/
