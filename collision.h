@@ -4,8 +4,6 @@
 #ifndef COLLISION_H
 #define COLLISION_H
 
-#include "board.h"
-
-bool canMove(int piece, int x, int y);
+bool canPlace(int shape[4][4], int x, int y);
 
 #endif
